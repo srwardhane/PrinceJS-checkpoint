@@ -28,6 +28,7 @@
     </script>
     <script src="lib/phaser.min.js"></script>
     <script src="src/Boot.js"></script>
+    <script src="src/HD.js"></script>
     <script src="src/Preloader.js"></script>
     <script src="src/Game.js"></script>
     <script src="src/Checkpoint.js"></script>
@@ -66,7 +67,16 @@
     </div>
     <script type="text/javascript">
       window.onload = () => {
-        let game = new Phaser.Game(640, 400, Phaser.AUTO, "gameContainer", null, false, false);
+        PrinceJS.HD.init();
+        let game = new Phaser.Game(
+          PrinceJS.WORLD_WIDTH,
+          PrinceJS.WORLD_HEIGHT,
+          Phaser.AUTO,
+          "gameContainer",
+          null,
+          false,
+          false
+        );
         game.state.add("Boot", PrinceJS.Boot);
         game.state.add("Preloader", PrinceJS.Preloader);
         game.state.add("Game", PrinceJS.Game);

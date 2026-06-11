@@ -11,6 +11,7 @@
   },
   "scripts": {
     "start": "http-server",
+    "build:hd": "node scripts/build-hd-textures.js",
     "convert": "node converter/index.js",
     "convert:own:99": "node converter/index.js './converter/98 - Own/level1.xml' 98",
     "convert:own:100": "node converter/index.js './converter/98 - Own/level2.xml' 98",
@@ -33,7 +34,9 @@
     "fast-xml-parser": "^5.8.0",
     "globals": "^17.6.0",
     "http-server": "^14.1.1",
-    "prettier": "^3.8.3"
+    "pngjs": "^7.0.0",
+    "prettier": "^3.8.3",
+    "xbr-js": "^2.0.1"
   },
   "license": "SEE LICENSE IN LICENSE"
 }

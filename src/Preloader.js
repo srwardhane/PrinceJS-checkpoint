@@ -13,27 +13,10 @@ PrinceJS.Preloader.prototype = {
     );
     this.text.anchor.setTo(0.5, 0.5);
 
-    this.load.atlasJSONHash("kid", "assets/gfx/kid.png", "assets/gfx/kid.json");
-    this.load.atlasJSONHash("princess", "assets/gfx/princess.png", "assets/gfx/princess.json");
-    this.load.atlasJSONHash("vizier", "assets/gfx/vizier.png", "assets/gfx/vizier.json");
-    this.load.atlasJSONHash("mouse", "assets/gfx/mouse.png", "assets/gfx/mouse.json");
-    this.load.atlasJSONHash("guard-1", "assets/gfx/guard-1.png", "assets/gfx/guard-1.json");
-    this.load.atlasJSONHash("guard-2", "assets/gfx/guard-2.png", "assets/gfx/guard-2.json");
-    this.load.atlasJSONHash("guard-3", "assets/gfx/guard-3.png", "assets/gfx/guard-3.json");
-    this.load.atlasJSONHash("guard-4", "assets/gfx/guard-4.png", "assets/gfx/guard-4.json");
-    this.load.atlasJSONHash("guard-5", "assets/gfx/guard-5.png", "assets/gfx/guard-5.json");
-    this.load.atlasJSONHash("guard-6", "assets/gfx/guard-6.png", "assets/gfx/guard-6.json");
-    this.load.atlasJSONHash("guard-7", "assets/gfx/guard-7.png", "assets/gfx/guard-7.json");
-    this.load.atlasJSONHash("fatguard", "assets/gfx/fatguard.png", "assets/gfx/fatguard.json");
-    this.load.atlasJSONHash("jaffar", "assets/gfx/jaffar.png", "assets/gfx/jaffar.json");
-    this.load.atlasJSONHash("skeleton", "assets/gfx/skeleton.png", "assets/gfx/skeleton.json");
-    this.load.atlasJSONHash("shadow", "assets/gfx/shadow.png", "assets/gfx/shadow.json");
-    this.load.atlasJSONHash("dungeon", "assets/gfx/dungeon.png", "assets/gfx/dungeon.json");
-    this.load.atlasJSONHash("palace", "assets/gfx/palace.png", "assets/gfx/palace.json");
-    this.load.atlasJSONHash("general", "assets/gfx/general.png", "assets/gfx/general.json");
-    this.load.atlasJSONHash("sword", "assets/gfx/sword.png", "assets/gfx/sword.json");
-    this.load.atlasJSONHash("title", "assets/gfx/title.png", "assets/gfx/title.json");
-    this.load.atlasJSONHash("cutscene", "assets/gfx/cutscene.png", "assets/gfx/cutscene.json");
+    let gfxPath = PrinceJS.HD.assetPath();
+    PrinceJS.HD.ATLAS_KEYS.forEach((key) => {
+      this.load.atlasJSONHash(key, gfxPath + key + ".png", "assets/gfx/" + key + ".json");
+    });
     this.load.json("kid-anims", "assets/anims/kid.json");
     this.load.json("sword-anims", "assets/anims/sword.json");
     this.load.json("fighter-anims", "assets/anims/fighter.json");
@@ -89,6 +72,8 @@ PrinceJS.Preloader.prototype = {
   },
 
   create: function () {
+    PrinceJS.HD.applyTextureScale(this.game);
+
     this.text.setText("Press to Start");
 
     this.input.keyboard.onDownCallback = this.start.bind(this);

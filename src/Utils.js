@@ -437,6 +437,13 @@ PrinceJS.Utils = {
   },
 
   setHistoryState(state) {
+    // Preserve explicit hd/fx params across query rewrites
+    let query = new URLSearchParams(window.location.search);
+    ["hd", "fx"].forEach((key) => {
+      if (query.get(key) !== null) {
+        state[key] = query.get(key);
+      }
+    });
     history.replaceState(
       null,
       null,

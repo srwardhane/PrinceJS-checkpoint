@@ -119,6 +119,8 @@ PrinceJS.Game.prototype = {
 
     this.checkpointRestored = PrinceJS.Checkpoint.restore(this);
 
+    this.addVignette();
+
     this.world.sort("z");
     this.world.alpha = 1;
 
@@ -511,6 +513,37 @@ PrinceJS.Game.prototype = {
         }
         break;
     }
+  },
+
+  addVignette: function () {
+    if (PrinceJS.effects === false) {
+      return;
+    }
+    // Generated at 2x logical size (sprite scaled 0.5) to avoid banding at
+    // high world scale
+    let width = PrinceJS.SCREEN_WIDTH * 2;
+    let height = PrinceJS.SCREEN_HEIGHT * 2;
+    let bmd = this.game.make.bitmapData(width, height);
+    let ctx = bmd.context;
+    let outerRadius = Math.sqrt(width * width + height * height) / 2;
+    let gradient = ctx.createRadialGradient(
+      width / 2,
+      height / 2,
+      outerRadius * 0.45,
+      width / 2,
+      height / 2,
+      outerRadius
+    );
+    gradient.addColorStop(0, "rgba(0, 0, 0, 0)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0.55)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    this.vignette = this.game.add.sprite(0, 0, bmd);
+    this.vignette.scale.setTo(0.5);
+    this.vignette.fixedToCamera = true;
+    this.vignette.z = 35;
+    this.vignette.alpha = this.level.type === PrinceJS.Level.TYPE_DUNGEON ? 0.8 : 0.5;
   },
 
   fireEvent: function (event, type, stuck) {

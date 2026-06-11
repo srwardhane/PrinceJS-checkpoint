@@ -13,6 +13,15 @@ When the prince dies and you press a button to continue, the game respawns at th
 - Full level restart is still available: **Ctrl/Shift + A**
 - Checkpoints are in-memory only (cleared on level change or page reload)
 
+### HD mode (added by [srwardhane](https://github.com/srwardhane))
+
+The game renders at 4x resolution (1280x800 canvas) using texture atlases upscaled with the xBR pixel-art algorithm, plus atmospheric lighting (flickering torch glow, vignette). Game logic, hitboxes and speed are unchanged.
+
+- `?hd=0` disables HD textures (original 320x200 pixel art at 2x)
+- `?fx=0` disables the lighting effects
+- HD requires WebGL and automatically falls back to the original textures on unsupported GPUs
+- Regenerate the HD atlases after changing original art: `npm run build:hd` (output in `assets/gfx-hd/`)
+
 ## Play Online
 
 - Browser: https://princejs.com
@@ -93,6 +102,8 @@ Url parameters are leveraged to save game state automatically (shortcut in brack
 - `strength (s)`: Guard Strength in "%" (0-100, default: 100)
 - `width (w)`: Game Width in "px" (default: 0 (fit to screen))
 - `shortcut (_)`: Write url in shortcut version (default: false)
+- `hd`: HD textures and 4x resolution (default: on, `hd=0` disables)
+- `fx`: Lighting effects (torch glow, vignette) (default: on, `fx=0` disables)
 
 Default url looks as follows:
 

@@ -10,3 +10,6 @@
 # package managers
 bower_components/
 node_modules/
+
+# playtest artifacts
+scripts/screenshot-*.png

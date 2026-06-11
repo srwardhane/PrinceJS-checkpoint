@@ -11,6 +11,13 @@ PrinceJS.WORLD_WIDTH = PrinceJS.SCREEN_WIDTH * PrinceJS.SCALE_FACTOR;
 PrinceJS.WORLD_HEIGHT = PrinceJS.SCREEN_HEIGHT * PrinceJS.SCALE_FACTOR;
 PrinceJS.WORLD_RATIO = PrinceJS.WORLD_WIDTH / PrinceJS.WORLD_HEIGHT;
 
+PrinceJS.SetScaleFactor = function (factor) {
+  PrinceJS.SCALE_FACTOR = factor;
+  PrinceJS.WORLD_WIDTH = PrinceJS.SCREEN_WIDTH * factor;
+  PrinceJS.WORLD_HEIGHT = PrinceJS.SCREEN_HEIGHT * factor;
+  PrinceJS.WORLD_RATIO = PrinceJS.WORLD_WIDTH / PrinceJS.WORLD_HEIGHT;
+};
+
 PrinceJS.BLOCK_WIDTH = 32;
 PrinceJS.BLOCK_HEIGHT = 63;
 
@@ -75,6 +82,7 @@ PrinceJS.Boot.prototype = {
   },
 
   create: function () {
+    PrinceJS.HD.verifySupport(this.game);
     this.world.scale.set(PrinceJS.SCALE_FACTOR);
     this.state.start("Preloader");
 
