@@ -2,6 +2,17 @@
 
 Prince of Persia reimplementation written in HTML5 / JavaScript (MS-DOS version)
 
+## Fork notice
+
+This is a modified fork of [oklemenz/PrinceJS](https://github.com/oklemenz/PrinceJS), originally based on [ultrabolido/PrinceJS](https://github.com/ultrabolido/PrinceJS).
+
+### Checkpoint respawn (added by [swardhane](https://github.com/swardhane))
+
+When the prince dies and you press a button to continue, the game respawns at the **last room you entered** (on solid ground), restoring world state at that checkpoint (gates, guards, potions, etc.) instead of restarting the entire level from the beginning.
+
+- Full level restart is still available: **Ctrl/Shift + A**
+- Checkpoints are in-memory only (cleared on level change or page reload)
+
 ## Play Online
 
 - Browser: https://princejs.com

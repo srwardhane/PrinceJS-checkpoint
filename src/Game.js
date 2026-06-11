@@ -45,6 +45,8 @@ PrinceJS.Game.prototype = {
     this.specialEvents = json.prince.specialEvents !== false;
     this.playDanger = json.prince.danger !== false;
 
+    let checkpointPending = PrinceJS.Checkpoint.isRestorePending(this.level.number);
+
     this.shadow = null;
     this.mouse = null;
     for (let i = 0; i < json.guards.length; i++) {
@@ -93,7 +95,7 @@ PrinceJS.Game.prototype = {
     if (typeof json.prince.sword === "boolean") {
       this.kid.hasSword = json.prince.sword;
     }
-    if (turn) {
+    if (turn && !checkpointPending) {
       this.kid.charX += 7;
       PrinceJS.Utils.delayed(() => {
         this.kid.action = "turn";
@@ -115,12 +117,18 @@ PrinceJS.Game.prototype = {
     this.currentRoom = json.prince.room;
     this.blockCamera = false;
 
+    this.checkpointRestored = PrinceJS.Checkpoint.restore(this);
+
     this.world.sort("z");
     this.world.alpha = 1;
 
     this.ui = new PrinceJS.Interface(this.game, this);
     this.ui.setPlayerLive(this.kid);
-    this.setupCamera(json.prince.room, json.prince.cameraRoom);
+    if (this.checkpointRestored) {
+      this.setupCamera(this.kid.room);
+    } else {
+      this.setupCamera(json.prince.room, json.prince.cameraRoom);
+    }
 
     this.game.time.events.loop(80, this.updateWorld, this);
 
@@ -185,6 +193,7 @@ PrinceJS.Game.prototype = {
       this.mouse.updateActor();
     }
     this.checkLevelLogic();
+    PrinceJS.Checkpoint.captureIfPending(this);
     this.ui.updateUI();
     this.checkTimers();
     this.firstUpdate = false;
@@ -461,7 +470,7 @@ PrinceJS.Game.prototype = {
         break;
 
       case 13:
-        if (this.firstUpdate) {
+        if (this.firstUpdate && !this.checkpointRestored) {
           this.kid.action = "startrun";
         }
         Object.keys(this.visitedRooms).forEach((visitedRoom) => {
@@ -609,12 +618,14 @@ PrinceJS.Game.prototype = {
   },
 
   restartGame() {
+    PrinceJS.Checkpoint.clear();
     this.input.keyboard.onDownCallback = null;
     PrinceJS.Restart();
     this.state.start("Title");
   },
 
   restartLevel(skipped = true) {
+    PrinceJS.Checkpoint.clear();
     this.reset(true);
     PrinceJS.skipShowLevel = [13, 14].includes(PrinceJS.currentLevel) && !skipped;
   },
@@ -628,6 +639,7 @@ PrinceJS.Game.prototype = {
       return;
     }
 
+    PrinceJS.Checkpoint.clear();
     PrinceJS.danger = null;
     PrinceJS.currentLevel++;
     PrinceJS.currentHealth = PrinceJS.currentLevel === 13 ? this.kid.health : null;
@@ -654,6 +666,7 @@ PrinceJS.Game.prototype = {
       return;
     }
 
+    PrinceJS.Checkpoint.clear();
     PrinceJS.danger = null;
     if (PrinceJS.currentLevel > 1) {
       PrinceJS.currentLevel--;
@@ -689,6 +702,7 @@ PrinceJS.Game.prototype = {
 
   buttonPressed: function () {
     if (this.pressButtonToContinueTimer > -1) {
+      PrinceJS.Checkpoint.requestRestore();
       this.reset(true);
     }
     if (this.pressButtonToNext) {
@@ -729,6 +743,7 @@ PrinceJS.Game.prototype = {
     }
     this.currentRoom = room;
     this.kid.flee = false;
+    PrinceJS.Checkpoint.schedule();
   },
 
   setupCamera: function (room, cameraRoom) {
